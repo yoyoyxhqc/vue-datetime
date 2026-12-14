@@ -842,7 +842,7 @@ describe('Datetime.vue', function () {
       })
     })
 
-    it('should blur input when open popup', function (done) {
+    it('should keep input focused when opening popup from keyboard focus', function (done) {
       const vm = createVM(this,
         `<Datetime></Datetime>`,
         {
@@ -852,9 +852,26 @@ describe('Datetime.vue', function () {
       vm.$('.vdatetime-input').focus()
 
       setTimeout(() => {
-        expect(document.activeElement.isEqualNode(vm.$('.vdatetime-input'))).to.be.false
+        expect(document.activeElement.isEqualNode(vm.$('.vdatetime-input'))).to.be.true
+        expect(vm.$('.vdatetime-popup')).to.exist
         done()
       }, 50)
+    })
+
+    it('should blur input when opening popup from a click', function (done) {
+      const vm = createVM(this,
+        `<Datetime></Datetime>`,
+        {
+          components: { Datetime }
+        })
+
+      vm.$('.vdatetime-input').focus()
+      vm.$('.vdatetime-input').click()
+
+      vm.$nextTick(() => {
+        expect(document.activeElement.isEqualNode(vm.$('.vdatetime-input'))).to.be.false
+        done()
+      })
     })
 
     it('should close when clicking the overlay', function (done) {
