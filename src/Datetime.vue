@@ -209,7 +209,11 @@ export default {
       this.$emit('input', datetime ? datetime.toISO() : '')
     },
     open (event) {
-      event.target.blur()
+      // Keep the input as the Tab-order anchor when opening from keyboard focus.
+      if (event && event.type === 'click') {
+        // Keep pointer opening from triggering the on-screen keyboard.
+        event.target.blur()
+      }
 
       this.isOpen = true
     },
