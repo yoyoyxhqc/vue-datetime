@@ -22,6 +22,17 @@ describe('DatetimeCalendar.vue', function () {
       expect(days).deep.equal(['', '', '', '', '', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30'])
     })
 
+    it('should initialize the calendar date in UTC', function () {
+      const vm = createVM(this,
+        `<DatetimeCalendar :year="2017" :month="4"></DatetimeCalendar>`,
+        {
+          components: { DatetimeCalendar }
+        })
+      const calendar = vm.$findChild('.vdatetime-calendar')
+      expect(calendar.newDate.isValid).to.equal(true)
+      expect(calendar.newDate.zoneName).to.equal('UTC')
+    })
+
     it('should render a calendar in default locale', function () {
       LuxonSettings.defaultLocale = 'es'
       const vm = createVM(this,
